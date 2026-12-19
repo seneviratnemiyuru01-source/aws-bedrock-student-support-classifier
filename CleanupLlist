@@ -1,0 +1,17 @@
+AWS Cleanup List
+
+AWS Region: US East (N. Virginia) — us-east-1
+
+Resources utilized:
+
+* Amazon Bedrock Workbench project: default
+* Foundation model: Amazon Nova Lite
+* Custom system prompt for student-support ticket classification.
+
+Cleanup actions:
+
+* Review the AWS Bedrock environment and remove any unnecessary project resources.
+* Check AWS Billing and Cost Management for ongoing charges.
+* Confirm that no unnecessary billable resources remain active.
+
+No dedicated SageMaker notebook, endpoint, Bedrock Knowledge Base, vector store or CloudFormation stack was intentionally created for this project.
