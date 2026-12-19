@@ -1,0 +1,235 @@
+AWS Student Support Ticket Classification System
+
+An AI-powered student inquiry classification prototype utilizing Amazon Bedrock and Amazon Nova Lite
+
+Course: CS79F
+Project: Final Project — Option 1: Your Own Project
+AWS Region: US East (N. Virginia) — us-east-1
+Foundation Model: Amazon Nova Lite
+
+⸻
+
+Project Overview
+
+The AWS Student Support Ticket Classification System is an artificial intelligence prototype developed utilizing Amazon Bedrock and the Amazon Nova Lite foundation model.
+
+The system analyzes student-support inquiries written in natural language and assigns each message to one of five predefined categories. Alongside the classification, the model generates a brief explanation describing why the inquiry belongs to the selected category.
+
+The purpose of this project is to demonstrate how generative artificial intelligence can assist college student-services departments in organizing incoming inquiries and improving the initial routing of student requests.
+
+The system is designed as a classification assistant rather than a replacement for student-services personnel. Its results can assist staff in identifying the general nature of an inquiry before directing it to the appropriate department.
+
+Classification Categories
+
+The classifier utilizes five predefined categories to organize incoming student inquiries.
+
+Category	Description
+Technical Issue	Website errors, Canvas access problems, account access and other technical difficulties.
+Registration	Course enrollment, registration procedures and class availability inquiries.
+Financial Aid	Questions concerning financial assistance, grants and student funding.
+Academic Support	Tutoring, academic guidance and learning-related assistance.
+General Inquiry	General student questions that do not fall within the other categories.
+
+AWS Services and Technologies
+
+Amazon Bedrock
+
+Amazon Bedrock is the primary AWS service utilized to access and interact with the foundation model. It provides the managed environment through which the classification requests are processed.
+
+Amazon Nova Lite
+
+Amazon Nova Lite is the foundation model selected for this project. It processes natural-language student inquiries, identifies their primary subject and generates the corresponding classification and explanation.
+
+Custom Model Instructions
+
+A custom system prompt was configured within Amazon Bedrock Workbench to guide the model’s classification behavior.
+
+The instructions establish the five permitted categories and direct the model to:
+
+* Identify the main purpose of each student inquiry.
+* Select the most appropriate classification.
+* Provide a concise explanation supporting its decision.
+* Avoid assigning unrelated categories to an inquiry.
+
+These instructions assist in maintaining consistency across the classification process.
+
+System Architecture
+
+The system follows a straightforward AI classification workflow.
+
+Student Support Inquiry
+          |
+          v
+Amazon Bedrock Workbench
+          |
+          v
+Amazon Nova Lite Foundation Model
+          |
+          v
+Natural Language Classification
+          |
+          v
+Classification and Explanation
+          |
+          v
+Student Support Routing
+
+Amazon Bedrock provides the managed AI environment, while Amazon Nova Lite interprets the submitted inquiry and generates the classification result.
+
+Implementation and Testing
+
+The prototype was implemented and evaluated utilizing Amazon Bedrock Workbench. A custom classification prompt was configured and ten student-support test cases were submitted to evaluate the model’s classification behavior.
+
+The test cases covered all five predefined categories, with two examples assigned to each category.
+
+Observed Test Results
+
+Test Case	Observed Classification
+Test 1	Technical Issue
+Test 2	Technical Issue
+Test 3	Registration
+Test 4	Registration
+Test 5	Financial Aid
+Test 6	Financial Aid
+Test 7	Academic Support
+Test 8	Academic Support
+Test 9	General Inquiry
+Test 10	General Inquiry
+
+Evaluation and Accuracy
+
+The classifier produced the intended classifications for all ten selected test cases.
+
+The observed accuracy was calculated utilizing the following formula:
+
+Accuracy = (Correct Predictions / Total Test Cases) × 100
+
+Accuracy = (10 / 10) × 100 = 100%
+
+The prototype therefore achieved 100% observed accuracy on the selected ten-case evaluation dataset.
+
+This result demonstrates successful classification within the tested examples. However, it does not establish that the system will achieve the same accuracy across all possible student inquiries. A larger and more varied dataset would be necessary to assess its broader reliability, particularly when handling ambiguous or unfamiliar requests.
+
+Estimated Operating Cost
+
+The estimated monthly operating cost is based on Amazon Bedrock Standard on-demand inference utilizing Amazon Nova Lite in the US East (N. Virginia) region.
+
+The following usage assumptions were utilized for the estimate:
+
+Parameter	Estimated Usage
+Monthly classification requests	1,000
+Average input tokens per request	280
+Average output tokens per request	50
+Total monthly input tokens	280,000
+Total monthly output tokens	50,000
+
+The reference pricing rates utilized for the calculation are:
+
+Token Type	Price per Million Tokens
+Input tokens	$0.06
+Output tokens	$0.24
+
+Input cost calculation:
+
+(280,000 / 1,000,000) × $0.06 = $0.0168
+
+Output cost calculation:
+
+(50,000 / 1,000,000) × $0.24 = $0.012
+
+Total estimated monthly inference cost:
+
+$0.0168 + $0.012 = $0.0288
+
+The estimated monthly model inference cost is therefore approximately $0.03.
+
+This estimate covers model inference only and excludes any additional costs associated with application hosting, storage, networking or other AWS services.
+
+Pricing source: Amazon Bedrock Pricing — AWS
+
+Pricing reference date: December 19, 2026.
+
+Responsible AI Considerations
+
+The project considers several risks associated with utilizing generative AI in a college student-support environment.
+
+Incorrect Classification
+
+Risk: The model may misunderstand an inquiry and assign it to an inappropriate category.
+
+Control: Custom classification instructions guide the model’s behavior and require a supporting explanation for each classification.
+
+Remaining concern: Ambiguous wording and unusual requests may still produce incorrect classifications. Human review is recommended before routing uncertain inquiries.
+
+Student Data Privacy
+
+Risk: Student-support messages may contain personal, academic or financial information.
+
+Control: Testing should utilize fictional or non-sensitive examples. Access to actual student information should be restricted and handled in accordance with institutional privacy requirements.
+
+Remaining concern: The prototype does not implement a complete institutional data-protection or compliance framework.
+
+Overreliance on Automated Decisions
+
+Risk: Staff may rely excessively on automated classifications and overlook necessary details within student inquiries.
+
+Control: The system is intended to assist with initial inquiry organization rather than independently make decisions concerning financial aid, registration or academic standing.
+
+Remaining concern: Human oversight remains necessary before consequential decisions or actions are taken.
+
+Limitations and Future Improvements
+
+Although the prototype demonstrates a functional AI classification workflow, several improvements could strengthen the capabilities.
+
+Potential future developments include:
+
+* Expanding the evaluation dataset with more diverse student inquiries.
+* Testing ambiguous and complex messages to identify classification weaknesses.
+* Evaluating performance through precision, recall and error analysis.
+* Developing a dedicated interface for submitting student inquiries.
+* Introducing a human-review process for uncertain classifications.
+* Exploring additional AWS services for secure deployment, monitoring and integration.
+
+These improvements would assist in evaluating the system beyond its initial prototype stage.
+
+Implementation Evidence
+
+The project was implemented and tested utilizing Amazon Bedrock Workbench with the Amazon Nova Lite foundation model.
+
+The submitted screenshots document the configuration and testing process, including:
+
+* The Amazon Bedrock Workbench environment and selected foundation model.
+* The custom classification instructions.
+* An example of a Technical Issue classification.
+* An example of a Registration classification.
+* Examples of Financial Aid and Academic Support classifications.
+* An example of a General Inquiry classification.
+
+These screenshots provide visual evidence of the configured model and its observed classification outputs.
+
+AWS Resources and Cleanup
+
+AWS Region: US East (N. Virginia) — us-east-1
+
+The project utilized the following AWS resources and configurations:
+
+* Amazon Bedrock Workbench project: default
+* Foundation model: Amazon Nova Lite
+* Custom classification instructions.
+
+The project did not intentionally create a dedicated SageMaker notebook, inference endpoint, Bedrock Knowledge Base, vector store or CloudFormation stack.
+
+Before considering the project complete, the AWS environment and Billing and Cost Management should be reviewed. Any unnecessary resources created during experimentation should be removed, and the account should be checked for unexpected ongoing charges.
+
+Conclusion
+
+The AWS Student Support Ticket Classification System demonstrates a practical application of generative artificial intelligence utilizing Amazon Bedrock and the Amazon Nova Lite foundation model.
+
+Through custom classification instructions and a ten-case evaluation, the prototype successfully categorized the selected student-support inquiries into five predefined categories while providing explanations for its classifications.
+
+The project also considered estimated operating costs, implementation limitations, data privacy, classification reliability and the importance of human oversight.
+
+Overall, the prototype illustrates how AWS generative AI technology can assist educational institutions in organizing student inquiries and supporting more efficient student-services workflows.
+
+GitHub Repository:https://github.com/seneviratnemiyuru01-source/aws-bedrock-student-support-classifier
+https://github.com/seneviratnemiyuru01-source/aws-bedrock-student-support-classifier
